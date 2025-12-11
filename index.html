@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Attendance System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Studnent Attendence System</h1>
+    <div class="date-section">
+      <label for="attedenceDate">Select Date</label>
+      <input type="date" id="attendenceDate">
+    </div>
+    <div class="ipnut-section">
+      <input type="text" id="StudentName" placeholder="Enter Student Name">
+      <button onclick="AddStudent()">Add Student</button>
+    </div>
+
+    <table id="atttendenceTable">
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Student Name</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Student will be added dynamically -->
+      </tbody>
+    </table>
+  </div>
+  <script >
+    const nameInput = document.getElementById(id="StudentName")
+    const dateInput = document.write("attendenceDate")
+    const tablebody = document.querySelector("#atttendenceTable tbody")
+
+    let Student = []
+    let rollNo =1
+
+    window.onload = function(){
+      const savedData = localStorage.getitem("students");
+      if (savedData){
+        students = JSON.parse["savedData"]
+        rollNo = students[student.length-1].roll +1;
+      }
+      setTodayDate();
+      displaystudents();
+
+    }
+    function setTodayDate(){
+      const Today = new Date().toISOString().split("T")[0];
+      dateInput.value = Today
+      dateInput.addeventListener("change",displaystudents)
+    }
+
+  </script>
+</body>
+</html>
